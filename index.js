@@ -11,7 +11,8 @@ export default {
       "sz26": "https://petitek.com/superzoo",
       "shields": "https://petitek.com/learn?video=shields",
       "wifi": "https://petitek.com/learn?video=wifi-pretraining",
-      "modes": "https://petitek.com/learn?video=operating&t=169"
+      "modes": "https://petitek.com/learn?video=operating&t=169",
+      "chatrbox": "https://chatrboxpets.com/?utm_source=packaging&utm_medium=qr&utm_campaign=chatrbox"
     };
 
     if (redirects[path]) {
