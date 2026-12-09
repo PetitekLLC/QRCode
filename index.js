@@ -23,12 +23,17 @@ export default {
       });
     }
 
-    let serialNumberPattern = /^CHT\d{5,}$/;
-    if (serialNumberPattern.test(path)) {
-      let baseFormURL = "https://docs.google.com/forms/d/e/1FAIpQLSdiHjd3WcEK9n-7XAUPVpJ5jG7GiZVgzBVCFXDxcJ6zZhfl3w/viewform?usp=pp_url&entry.1714918339=";
-      let redirectURL = baseFormURL + encodeURIComponent(path);
-      return Response.redirect(redirectURL, 302, {
+    const serialMatch = /^(CHTR?\d{5,})\/?$/i.exec(path);
+    if (serialMatch || /^register\/?$/i.test(path)) {
+      const destination = new URL("https://petitek.com/register");
+      destination.search = url.search;
+      if (serialMatch) {
+        destination.searchParams.set("serial", serialMatch[1].toUpperCase());
+      }
+      return new Response(null, {
+        status: 302,
         headers: {
+          "Location": destination.toString(),
           "Cache-Control": "no-store"
         }
       });
