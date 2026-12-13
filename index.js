@@ -3,6 +3,16 @@ export default {
     let url = new URL(request.url);
     let path = url.pathname.substring(1); // Extract path after domain
 
+    if (path === "guide" || path === "guide/") {
+      return new Response(null, {
+        status: 302,
+        headers: {
+          "Location": "https://chatrbox-quick-user-guide.petitek.chatgpt.site/",
+          "Cache-Control": "no-store"
+        }
+      });
+    }
+
     const redirects = {
       "setup": "https://petitek.com?",
       "amazon": "https://www.petitek.com/?qr-test=amazon",
